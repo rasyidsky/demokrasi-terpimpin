@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demokrasi Terpimpin 1959-1965</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Source+Sans+3:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --accent-primary: #e97316;
+      --accent-secondary: #dc2626;
+      --border-color: #e2e8f0;
+      --hover-bg: #f1f5f9;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    
+    .font-body {
+      font-family: 'Source Sans 3', system-ui, sans-serif;
+    }
+    
+    .slide {
+      opacity: 0;
+      transform: translateX(100px);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    
+    .slide.prev {
+      opacity: 0;
+      transform: translateX(-100px);
+    }
+    
+    .card {
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(255, 255, 255, 0.8) 100%);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    
+    .card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+    
+    .progress-bar {
+      height: 4px;
+      background: var(--border-color);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transition: width 0.3s ease;
+    }
+    
+    .nav-btn {
+      background: var(--accent-primary);
+      border: 2px solid var(--accent-primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .nav-btn:hover:not(:disabled) {
+      background: var(--accent-secondary);
+      border-color: var(--accent-secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(220, 38, 38, 0.2);
+    }
+    
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    
+    .slide-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--border-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    
+    .slide-indicator.active {
+      background: var(--accent-primary);
+      transform: scale(1.3);
+      border-color: var(--accent-primary);
+    }
+    
+    .slide-indicator:hover {
+      background: var(--accent-primary);
+      opacity: 0.7;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: white;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(233, 115, 22, 0.2);
+    }
+    
+    .highlight-text {
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+    .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+    .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+    .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+    .stagger-5 { animation-delay: 0.5s; opacity: 0; }
+    .stagger-6 { animation-delay: 0.6s; opacity: 0; }
+    
+    .slide.active .stagger-1,
+    .slide.active .stagger-2,
+    .slide.active .stagger-3,
+    .slide.active .stagger-4,
+    .slide.active .stagger-5,
+    .slide.active .stagger-6 {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(233, 115, 22, 0.2);
+    }
+    
+    .list-item {
+      position: relative;
+      padding-left: 1.5rem;
+      color: var(--text-primary);
+    }
+    
+    .list-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 8px;
+      height: 8px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+    }
+    
+    .image-box {
+      width: 100%;
+      height: 200px;
+      background: var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+    
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full font-body" style="background: var(--bg-primary); color: var(--text-primary);">
+  <div class="h-full w-full flex flex-col overflow-hidden"><!-- Header -->
+   <header class="flex-shrink-0 px-6 py-4 border-b" style="border-color: var(--border-color); background: var(--bg-secondary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);">
+    <div class="flex items-center justify-between max-w-7xl mx-auto w-full">
+     <div class="flex items-center gap-4">
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+       </svg>
+      </div>
+      <div>
+       <h1 id="main-title" class="font-display text-xl font-semibold" style="color: var(--text-primary);">Demokrasi Terpimpin</h1>
+       <p class="text-sm" style="color: var(--text-secondary);">Indonesia 1959-1965</p>
+      </div>
+     </div>
+     <div class="flex items-center gap-6">
+      <div class="text-sm" style="color: var(--text-secondary);">
+       Slide <span id="current-slide-num" class="highlight-text">1</span> / <span id="total-slides">4</span>
+      </div>
+      <div class="progress-bar w-32">
+       <div id="progress-fill" class="progress-fill" style="width: 25%"></div>
+      </div>
+     </div>
+    </div>
+   </header><!-- Main Content -->
+   <main class="flex-1 relative overflow-hidden"><!-- Slide 1: Pengertian & Latar Belakang -->
+    <section id="slide-1" class="slide active">
+     <div class="h-full w-full overflow-auto p-6 md:p-8">
+      <div class="max-w-6xl mx-auto">
+       <div class="mb-8 stagger-1"><span class="badge">Slide 1</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mt-4 mb-2" style="color: var(--text-primary);">Pengertian &amp; Latar Belakang</h2>
+        <p class="text-lg" style="color: var(--text-secondary);">Demokrasi Terpimpin di Indonesia</p>
+       </div>
+       <div class="grid md:grid-cols-2 gap-6 stagger-2">
+        <div class="card">
+         <div class="flex items-start gap-4">
+          <div class="icon-box">
+           👤
+          </div>
+          <div>
+           <h3 class="font-display text-xl font-semibold mb-2 highlight-text">Presiden Soekarno</h3>
+           <p style="color: var(--text-secondary);" class="leading-relaxed">Sistem demokrasi di mana seluruh keputusan serta pemikiran berpusat pada pemimpin negara. Soekarno adalah tokoh sentral dalam periode ini.</p>
+           <div class="image-box"><img src="jokowii.jpg" alt="Presiden Soekarno" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="card stagger-3">
+         <div class="flex items-start gap-4">
+          <div class="icon-box">
+           📜
+          </div>
+          <div>
+           <h3 class="font-display text-xl font-semibold mb-2 highlight-text">Dekrit Presiden 5 Juli 1959</h3>
+           <p style="color: var(--text-secondary);" class="leading-relaxed">Pemberlakuan kembali UUD 1945 menandai dimulainya era Demokrasi Terpimpin sebagai pengganti Demokrasi Liberal yang dianggap gagal.</p>
+           <div class="image-box"><img src="dekritpresiden.jpg" alt="Bendera Merah Putih" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="card stagger-4 mt-6">
+        <div class="flex items-start gap-4">
+         <div class="icon-box">
+          🏛️
+         </div>
+         <div>
+          <h3 class="font-display text-lg font-semibold mb-2 highlight-text">Lokasi Bersejarah - Istana Merdeka</h3>
+          <p style="color: var(--text-secondary);" class="leading-relaxed">Istana Merdeka di Jakarta adalah pusat kekuasaan pemerintahan yang menjadi tempat Presiden Soekarno mengambil keputusan-keputusan penting selama periode Demokrasi Terpimpin.</p>
+          <div class="image-box"><img src="istanamerdeka.jpg" alt="Istana Merdeka" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Slide 2: Penyimpangan -->
+    <section id="slide-2" class="slide">
+     <div class="h-full w-full overflow-auto p-6 md:p-8">
+      <div class="max-w-6xl mx-auto">
+       <div class="mb-8 stagger-1"><span class="badge">Slide 2</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mt-4 mb-2" style="color: var(--text-primary);">Penyimpangan Pelaksanaan</h2>
+        <p class="text-lg" style="color: var(--text-secondary);">Pelanggaran terhadap UUD 1945</p>
+       </div>
+       <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <div class="card stagger-2" style="border-color: rgba(220, 38, 38, 0.3);">
+         <div class="flex items-start gap-4">
+          <div class="icon-box" style="background: linear-gradient(135deg, #dc2626, #991b1b);">
+           👑
+          </div>
+          <div>
+           <h3 class="font-display text-lg font-semibold mb-2" style="color: var(--accent-secondary);">Jabatan Presiden Seumur Hidup</h3>
+           <p style="color: var(--text-secondary);">MPRS Ketetapan No. III/MPRS/1963 menjadikan Presiden berkedudukan seumur hidup, melanggar batasan masa jabatan UUD 1945.</p>
+           <div class="image-box"><img src="tapmprs.jpg" alt="Soekarno 1965" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="card stagger-3" style="border-color: rgba(220, 38, 38, 0.3);">
+         <div class="flex items-start gap-4">
+          <div class="icon-box" style="background: linear-gradient(135deg, #dc2626, #991b1b);">
+           📋
+          </div>
+          <div>
+           <h3 class="font-display text-lg font-semibold mb-2" style="color: var(--accent-secondary);">DPR-GR (Gotong Royong)</h3>
+           <p style="color: var(--text-secondary);">Pembubaran DPR hasil Pemilu 1955 diganti dengan DPR-GR yang anggotanya ditunjuk langsung oleh presiden.</p>
+           <div class="image-box"><img src="dpr-gr.jpg" alt="Gedung DPR" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="card stagger-4" style="border-color: rgba(220, 38, 38, 0.3);">
+        <div class="flex items-start gap-4">
+         <div class="icon-box" style="background: linear-gradient(135deg, #dc2626, #991b1b);">
+          🤝
+         </div>
+         <div>
+          <h3 class="font-display text-lg font-semibold mb-2" style="color: var(--accent-secondary);">Konsep Nasakom</h3>
+          <p style="color: var(--text-secondary);" class="mb-3">Nasionalis, Agama, Komunis - memberikan ruang besar bagi PKI untuk memperkuat posisi politiknya, menciptakan ketidakseimbangan kekuatan di tubuh pemerintah.</p>
+          <div class="image-box"><img src="nasakom.jpg" alt="Demonstrasi Nasakom" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Slide 3: Perjuangan Irian Barat -->
+    <section id="slide-3" class="slide">
+     <div class="h-full w-full overflow-auto p-6 md:p-8">
+      <div class="max-w-6xl mx-auto">
+       <div class="mb-8 stagger-1"><span class="badge">Slide 3</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mt-4 mb-2" style="color: var(--text-primary);">Perjuangan Pembebasan Irian Barat</h2>
+        <p class="text-lg" style="color: var(--text-secondary);">Tiga Jalur Perjuangan Indonesia</p>
+       </div>
+       <div class="grid md:grid-cols-3 gap-6 mb-6"><!-- Jalur A -->
+        <div class="card stagger-2">
+         <div class="text-center mb-4">
+          <div class="icon-box mx-auto mb-4" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+           🤝
+          </div>
+          <h3 class="font-display text-lg font-semibold gradient-text">Diplomasi</h3>
+         </div>
+         <ul class="space-y-2 text-sm mb-3" style="color: var(--text-secondary);">
+          <li class="list-item">Forum PBB</li>
+          <li class="list-item">Konferensi Asia Afrika</li>
+         </ul>
+         <div class="image-box" style="height: 140px;"><img src="diplomasi.jpg" alt="PBB" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+         </div>
+        </div><!-- Jalur B -->
+        <div class="card stagger-3">
+         <div class="text-center mb-4">
+          <div class="icon-box mx-auto mb-4" style="background: linear-gradient(135deg, #10b981, #047857);">
+           💰
+          </div>
+          <h3 class="font-display text-lg font-semibold gradient-text">Ekonomi</h3>
+         </div>
+         <ul class="space-y-2 text-sm mb-3" style="color: var(--text-secondary);">
+          <li class="list-item">Nasionalisasi Belanda</li>
+          <li class="list-item">Bank Indonesia</li>
+         </ul>
+         <div class="image-box" style="height: 140px;"><img src="ekonomi.jpg" alt="Bank Indonesia" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+         </div>
+        </div><!-- Jalur C -->
+        <div class="card stagger-4">
+         <div class="text-center mb-4">
+          <div class="icon-box mx-auto mb-4" style="background: linear-gradient(135deg, var(--accent-secondary), #991b1b);">
+           ⚔️
+          </div>
+          <h3 class="font-display text-lg font-semibold gradient-text">Militer</h3>
+         </div>
+         <div class="text-sm font-semibold mb-3" style="color: var(--text-primary);"><span class="highlight-text">TRIKORA</span> 19 Des 1961
+         </div>
+         <div class="image-box" style="height: 140px;"><img src="trikora.jpg" alt="TNI" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+         </div>
+        </div>
+       </div>
+       <div class="card stagger-5" style="background: linear-gradient(135deg, rgba(233, 115, 22, 0.1), rgba(220, 38, 38, 0.1)); border-color: var(--accent-primary);">
+        <div class="flex items-start gap-4">
+         <div class="icon-box">
+          🇮🇩
+         </div>
+         <div>
+          <h4 class="font-display text-2xl font-bold gradient-text mb-2">Tri Komando Rakyat (TRIKORA)</h4>
+          <p style="color: var(--text-primary);" class="font-semibold mb-2">"Bebaskan Irian Barat dari Penjajahan Belanda"</p>
+          <p style="color: var(--text-secondary);" class="text-sm mb-3">Deklarasi yang memicu operasi militer untuk membebaskan Irian Barat dari tangan Belanda.</p>
+          <div class="image-box" style="height: 150px;"><img src="trikora.jpg" alt="Deklarasi TRIKORA" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Slide 4: Akhir Sengketa -->
+    <section id="slide-4" class="slide">
+     <div class="h-full w-full overflow-auto p-6 md:p-8">
+      <div class="max-w-6xl mx-auto">
+       <div class="mb-8 stagger-1"><span class="badge">Slide 4</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mt-4 mb-2" style="color: var(--text-primary);">Akhir Sengketa Irian Barat</h2>
+        <p class="text-lg" style="color: var(--text-secondary);">Kemenangan Diplomasi Indonesia</p>
+       </div><!-- Timeline -->
+       <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <div class="card stagger-2">
+         <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 text-center">
+           <div class="w-20 h-20 rounded-2xl flex flex-col items-center justify-center text-white font-semibold" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));"><span class="text-2xl font-bold">15</span> <span class="text-xs opacity-90">AGT</span>
+           </div>
+           <p class="text-sm mt-2 highlight-text font-semibold">1962</p>
+          </div>
+          <div class="flex-1">
+           <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary);">Perjanjian New York</h3>
+           <p style="color: var(--text-secondary);" class="text-sm mb-3">Belanda setuju menyerahkan Irian Barat melalui UNTEA (United Nations Temporary Executive Authority).</p>
+           <div class="image-box" style="height: 140px;"><img src="newyork.jpg" alt="Bendera UNTEA" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="card stagger-3">
+         <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 text-center">
+           <div class="w-20 h-20 rounded-2xl flex items-center justify-center font-semibold text-3xl" style="background: linear-gradient(135deg, #10b981, #047857); color: white;">
+            🗳️
+           </div>
+           <p class="text-sm mt-2 font-semibold" style="color: #10b981;">1969</p>
+          </div>
+          <div class="flex-1">
+           <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary);">PEPERA</h3>
+           <p style="color: var(--text-secondary);" class="text-sm mb-3">Penentuan Pendapat Rakyat - Rakyat Irian Barat memilih bergabung dengan Indonesia secara resmi.</p>
+           <div class="image-box" style="height: 140px;"><img src="pepera.jpg" alt="Peta Papua" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="card stagger-4" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(233, 115, 22, 0.1)); border-color: #10b981;">
+        <div class="flex items-start gap-4">
+         <div class="text-5xl">
+          🇮🇩
+         </div>
+         <div>
+          <h4 class="font-display text-2xl font-bold mb-2" style="color: #10b981;">Irian Barat Resmi Menjadi Bagian NKRI</h4>
+          <p style="color: var(--text-secondary);" class="mb-3">Perjuangan panjang Indonesia selama 17 tahun berhasil membebaskan Irian Barat dari penjajahan Belanda melalui kombinasi diplomasi, ekonomi, dan kekuatan militer.</p>
+          <div class="image-box" style="height: 150px;"><img src="irianbarat.jpg" alt="Peta Indonesia Utuh" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e2e8f0'; this.alt='Gambar tidak tersedia';">
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main><!-- Navigation Footer -->
+   <footer class="flex-shrink-0 px-6 py-4 border-t" style="border-color: var(--border-color); background: var(--bg-secondary); box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);">
+    <div class="max-w-7xl mx-auto flex items-center justify-between"><button id="prev-btn" class="nav-btn font-body" disabled> <span class="flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg> Sebelumnya </span> </button>
+     <div class="flex items-center gap-3"><button class="slide-indicator active" data-slide="1" aria-label="Slide 1"></button> <button class="slide-indicator" data-slide="2" aria-label="Slide 2"></button> <button class="slide-indicator" data-slide="3" aria-label="Slide 3"></button> <button class="slide-indicator" data-slide="4" aria-label="Slide 4"></button>
+     </div><button id="next-btn" class="nav-btn font-body"> <span class="flex items-center gap-2"> Selanjutnya 
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+       </svg></span> </button>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: 'Demokrasi Terpimpin',
+      primary_color: '#e97316',
+      secondary_color: '#dc2626',
+      background_color: '#f8fafc',
+      surface_color: '#ffffff',
+      text_color: '#1e293b',
+      text_secondary_color: '#64748b',
+      border_color: '#e2e8f0',
+      font_family: 'Playfair Display',
+      font_size: 16
+    };
+
+    let currentSlide = 1;
+    const totalSlides = 4;
+
+    function updateSlide(newSlide) {
+      if (newSlide < 1 || newSlide > totalSlides) return;
+      
+      const prevSlideEl = document.getElementById(`slide-${currentSlide}`);
+      const nextSlideEl = document.getElementById(`slide-${newSlide}`);
+      
+      if (newSlide > currentSlide) {
+        prevSlideEl.classList.remove('active');
+        prevSlideEl.classList.add('prev');
+      } else {
+        prevSlideEl.classList.remove('active');
+        prevSlideEl.classList.remove('prev');
+      }
+      
+      setTimeout(() => {
+        prevSlideEl.classList.remove('prev');
+      }, 600);
+      
+      nextSlideEl.classList.add('active');
+      currentSlide = newSlide;
+      
+      document.getElementById('current-slide-num').textContent = currentSlide;
+      document.getElementById('progress-fill').style.width = `${(currentSlide / totalSlides) * 100}%`;
+      
+      document.getElementById('prev-btn').disabled = currentSlide === 1;
+      document.getElementById('next-btn').disabled = currentSlide === totalSlides;
+      
+      document.querySelectorAll('.slide-indicator').forEach((indicator, index) => {
+        indicator.classList.toggle('active', index + 1 === currentSlide);
+      });
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => updateSlide(currentSlide - 1));
+    document.getElementById('next-btn').addEventListener('click', () => updateSlide(currentSlide + 1));
+
+    document.querySelectorAll('.slide-indicator').forEach(indicator => {
+      indicator.addEventListener('click', () => {
+        const slide = parseInt(indicator.dataset.slide);
+        updateSlide(slide);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        updateSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        updateSlide(currentSlide - 1);
+      }
+    });
+
+    async function onConfigChange(config) {
+      const mainTitle = document.getElementById('main-title');
+      if (mainTitle) {
+        mainTitle.textContent = config.main_title || defaultConfig.main_title;
+      }
+      
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const textSecondaryColor = config.text_secondary_color || defaultConfig.text_secondary_color;
+      const borderColor = config.border_color || defaultConfig.border_color;
+      
+      document.documentElement.style.setProperty('--accent-primary', primaryColor);
+      document.documentElement.style.setProperty('--accent-secondary', secondaryColor);
+      document.documentElement.style.setProperty('--bg-primary', bgColor);
+      document.documentElement.style.setProperty('--bg-secondary', surfaceColor);
+      document.documentElement.style.setProperty('--text-primary', textColor);
+      document.documentElement.style.setProperty('--text-secondary', textSecondaryColor);
+      document.documentElement.style.setProperty('--border-color', borderColor);
+      
+      document.body.style.background = bgColor;
+      document.body.style.color = textColor;
+      
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      document.querySelectorAll('.font-display').forEach(el => {
+        el.style.fontFamily = `${fontFamily}, Georgia, serif`;
+      });
+      
+      const fontSize = config.font_size || defaultConfig.font_size;
+      document.documentElement.style.fontSize = `${fontSize}px`;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['main_title', config.main_title || defaultConfig.main_title]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ceadab0c1f9ce2b',t:'MTc3MTIyMTkzNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
